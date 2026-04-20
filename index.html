@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoniX | Smart Street Lighting Simulation</title>
+    <meta name="description" content="A data-driven approach to energy-efficient urban lighting via adaptive physics-based simulation.">
+    <!-- Load structural variables first, then landing specific styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="landing.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 0 0 8 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5'/><path d='M9 18h6'/><path d='M10 22h4'/></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Custom Mouse Cursor Overlay -->
+    <div id="cursor-glow"></div>
+    <div id="custom-cursor"></div>
+
+    <!-- 1. Header / Navigation -->
+    <nav class="landing-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-primary);"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 0 0 8 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                </span>
+                <span style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">AlgoniX</span>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="theme-toggle" style="margin-right: 1rem;">
+                    <span class="toggle-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    </span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-switch" checked>
+                        <span class="slider-round"></span>
+                    </label>
+                    <span class="toggle-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    </span>
+                </div>
+                <a href="simulation.html" class="btn-primary-large" style="padding: 0.6rem 1.4rem; font-size: 0.95rem;">Enter Simulation</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-content fade-up">
+            <span class="badge" style="background: rgba(37,99,235,0.1); color: var(--accent-primary); padding: 6px 12px; border-radius: 20px; font-weight: 600; margin-bottom: 1.5rem; display: inline-block;">Smart Energy Solutions</span>
+            <h1>AlgoniX: Smart Street Lighting for a Sustainable Future</h1>
+            <p class="subtitle">A smart, data-driven approach to energy-efficient urban lighting. Traditional infrastructures waste millions operating on static timers—AlgoniX adapts dynamically to the real world.</p>
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <a href="simulation.html" class="btn-primary-large">
+                    Launch Simulation 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Core Concept Section -->
+    <section class="container fade-up">
+        <div class="section-header text-center mx-auto">
+            <h2>The Core Concept</h2>
+            <p>Moving from rigid static grids to responsive, data-driven ecosystems that balance pedestrian safety with radical energy efficiency.</p>
+        </div>
+        <div class="grid-2">
+            <div class="feature-card">
+                <div class="feature-icon" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <h3>Traditional Lighting (Inefficient)</h3>
+                <p>Conventional streetlights operate on simple binary timers—running at 100% capacity from 6 PM to 6 AM regardless of actual seasonal daylight variations, resulting in massive systemic energy waste.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 16 16 12 12 8"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                </div>
+                <h3>AlgoniX Adaptive System</h3>
+                <p>An intelligent control grid that maps true daylight luminosity against power output, automatically dimming and brightening at twilight to maintain exactly the safe lux threshold required—nothing more.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container"><div class="section-divider"></div></div>
+
+    <!-- 4. Simulation Logic (Physics Engine) -->
+    <section class="container fade-up" style="margin-top: 2rem;">
+        <div class="section-header text-center mx-auto">
+            <h2>Underlying Simulation Logic</h2>
+            <p>Our dashboard strictly mirrors real-world light projection physics to calculate grid viability.</p>
+        </div>
+        <div class="grid-3">
+            <div class="feature-card">
+                <div class="feature-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--success);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <h3>1. Constant Light Radius</h3>
+                <p>Street light hardware has a fixed lens geometry. In our engine, modifying brightness alters luminosity opacity, but preserves the physical radial spread—identical to real physical fixtures.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8"/><path d="M4 20v-4h16v4"/></svg>
+                </div>
+                <h3>2. Spacing Constraints</h3>
+                <p>Distance between nodes dictates grid health. Poles must be placed mathematically perfectly to prevent fractured street illumination across varying operational states.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--warning);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </div>
+                <h3>3. Coverage Behaviour</h3>
+                <p>The visualizer maps grid deficiencies. Placed too far, <span style="color: var(--danger); font-weight:600;">Dark Zones</span> puncture the road. Placed too close, overlapping beams generate <span style="color: var(--accent-primary); font-weight:600;">Waste Overlaps</span>.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container"><div class="section-divider"></div></div>
+
+    <!-- 5. Adaptive Daylight System -->
+    <section class="container fade-up" style="margin-top: 4rem;">
+        <div class="showcase-visual" style="border-color: var(--accent-primary);">
+            <div class="showcase-header">
+                <h3 style="margin: 0;">Daylight-Aware Intelligent Control</h3>
+                <span class="status-badge ideal">Dataset Driven</span>
+            </div>
+            <div class="showcase-body" style="background: radial-gradient(circle at center, rgba(37,99,235,0.05) 0%, transparent 70%);">
+                <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-primary); margin-bottom: 2rem;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <p style="font-size: 1.15rem; color: var(--text-primary); margin-bottom: 1.5rem;">The simulation is driven by real-world seasonal telemetry curves.</p>
+                    <p>Rather than a binary switch, the algorithm uses a 24-hour continuous timeline. It interpolates dynamically mapped daylight variables—recognizing that 6:00 PM in Winter requires dramatically higher power loads than 6:00 PM in Summer—and autonomously adjusts the infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container"><div class="section-divider"></div></div>
+
+    <!-- 6 & 7. Dual Mode & Feedback System -->
+    <section class="container fade-up" style="margin-top: 4rem;">
+        <div class="section-header text-center mx-auto">
+            <h2>The Dual Mode Sandbox</h2>
+            <p>Experience the stark contrast between mathematically automated infrastructure and manual layout limitations using our live Real-Time Feedback engine.</p>
+        </div>
+        
+        <div class="grid-2">
+            <!-- Perfect Mode -->
+            <div class="feature-card" style="box-shadow: 0 10px 30px rgba(16, 185, 129, 0.05); border-top: 4px solid var(--success);">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+                    <h3>Perfect Mode<br><span style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 400;">The Smart System Benchmark</span></h3>
+                    <span class="status-badge ideal">Automated Ideal</span>
+                </div>
+                <p>When engaged, the simulation physically locks pole spacing to the mathematically perfect optimal distance (160m). The infrastructure seamlessly calculates exact radial overlaps.</p>
+                <ul style="color: var(--text-secondary); padding-left: 1.2rem; margin-top: 1.5rem; line-height: 1.8;">
+                    <li>Zero unlit dark zones ensuring total public safety.</li>
+                    <li>Zero wasteful hardware overlaps.</li>
+                    <li>Adaptive brightness perfectly tracks the sunset curve.</li>
+                </ul>
+            </div>
+
+            <!-- Manual Mode -->
+            <div class="feature-card" style="box-shadow: 0 10px 30px rgba(239, 68, 68, 0.05); border-top: 4px solid var(--danger);">
+                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1.5rem;">
+                    <h3>Manual Mode<br><span style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 400;">The Human Exploration Grid</span></h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;">
+                        <span class="status-badge waste">+X% Energy Waste</span>
+                        <span class="status-badge unsafe">-X% Too Dim (Unsafe)</span>
+                    </div>
+                </div>
+                <p>Detach the training wheels. Manual Mode unlocks the layout framework, allowing you to manually configure spacing constraints and ignore seasonal brightness tracking.</p>
+                <ul style="color: var(--text-secondary); padding-left: 1.2rem; margin-top: 1.5rem; line-height: 1.8;">
+                    <li>Slide nodes apart to invoke hazardous gap matrices.</li>
+                    <li>The system dynamically compares your manual input to the "Automated Ideal" intelligence to expose exact energy waste percentages.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Key Impact / Statistics -->
+    <section class="container fade-up" style="margin-top: 4rem; margin-bottom: 2rem;">
+        <div class="section-header text-center mx-auto">
+            <h2>Real-World Operational Impact</h2>
+        </div>
+        <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+            <div class="stat-card-large">
+                <div class="stat-number stat-counter" data-target="40" data-suffix="%">0%</div>
+                <div class="stat-desc">Energy Savings vs Timers</div>
+            </div>
+            <div class="stat-card-large">
+                <div class="stat-number stat-counter" data-target="100" data-suffix="%">0%</div>
+                <div class="stat-desc">Visual Grid Coverage</div>
+            </div>
+            <div class="stat-card-large">
+                <div class="stat-number stat-counter" data-target="0" data-suffix="">0</div>
+                <div class="stat-desc">Unsafe Dark Sectors</div>
+            </div>
+            <div class="stat-card-large">
+                <div class="stat-number" style="font-size: 2.5rem; color: var(--success); display: flex; align-items: center; gap: 0.5rem; justify-content: center; height: 56px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 
+                </div>
+                <div class="stat-desc">Improved Public Safety</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Conclusion -->
+    <section class="container text-center fade-up" style="padding: 6rem 2rem;">
+        <h2 style="margin-bottom: 2rem; font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing: -0.01em;">"Smart infrastructure is not just automation—<br>it is the delicate balance between maximum technical efficiency, public safety, and radical sustainability."</h2>
+        <a href="simulation.html" class="btn-primary-large" style="margin-top: 1rem;">
+            Enter The AlgoniX Dashboard
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+    </section>
+
+    <!-- 10. Footer -->
+    <footer class="landing-footer">
+        <div class="footer-content">
+            <div class="logo">
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-primary);"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 0 0 8 8c0 1.3.5 2.6 1.5 3.5.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                </span>
+                <span style="font-weight: 600; color: var(--text-primary);">AlgoniX Systems</span>
+            </div>
+            <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                Powering the Smart Energy Solutions Framework
+            </div>
+        </div>
+    </footer>
+
+    <script src="landing.js"></script>
+</body>
+</html>
